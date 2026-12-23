@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+:root {
+  --peach: #f7d9c6;
+  --peach-mid: #fbe7da;
+  --peach-light: #fdf0e7;
+  --brand-red: #e4193b;
+  --brand-red-dark: #be1230;
+  --brand-yellow: #f7c325;
+  --brand-orange: #f39419;
+  --brand-cyan: #2a9eb8;
+  --canvas: #f7d9c6;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-elevated: #ffffff;
+  --ink: #1d1a1c;
+  --ink-muted: #5c5156;
+  --border: rgba(29, 26, 28, 0.1);
+  --ease-layout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root.dark {
+  --canvas: #161316;
+  --surface: #211c20;
+  --surface-elevated: #282227;
+  --ink: #f7eee8;
+  --ink-muted: #c2b2b8;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    background-color: var(--peach);
+    scroll-behavior: smooth;
+    font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f7d9c6 0%, #f7d9c6 115vh, #fbe7da 175vh, #fdf0e7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :root.dark body {
+    background: linear-gradient(180deg, #161316 0%, #1d181c 60%, #141114 100%);
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: 'Gilda Display', Georgia, serif;
+    font-weight: 400;
+  }
+
+  .font-display {
+    font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Frosted gradient giant hero title */
+.frosted-title {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.015em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.97) 0%,
+    rgba(255, 255, 255, 0.86) 38%,
+    rgba(255, 255, 255, 0.18) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Volumetric screen-blended drifting clouds */
+.peach-cloud-layer {
+  background-image: url('/images/clouds.webp');
+  background-size: cover;
+  background-position: center bottom;
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 40%);
+}
+
+.cloud-drift-front {
+  animation: cloudDriftFront 26s ease-in-out infinite alternate;
+}
+
+.cloud-drift-back {
+  opacity: 0.84;
+  transform: scaleX(-1);
+  animation: cloudDriftBack 34s ease-in-out infinite alternate;
+}
+
+@keyframes cloudDriftFront {
+  from { transform: translateX(-2.5%); }
+  to { transform: translateX(2.5%); }
+}
+
+@keyframes cloudDriftBack {
+  from { transform: scaleX(-1) translate(3%, 0); }
+  to { transform: scaleX(-1) translate(-3%, -4%); }
+}
+
+/* Nav link left-in / right-out underline */
+.nav-wipe-link {
+  position: relative;
+}
+.nav-wipe-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.36s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.nav-wipe-link:hover::after,
+.nav-wipe-link.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Custom grey dot cursor */
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor input,
+  body.has-custom-cursor select,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [role='button'] {
+    cursor: none !important;
+  }
+}
+
+.b3-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: rgba(72, 62, 68, 0.52);
+  border: 0 solid rgba(20, 16, 18, 0.9);
+  pointer-events: none;
+  z-index: 9999;
+  transition: width 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    height 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    border-width 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.b3-cursor.hov {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  background: rgba(72, 62, 68, 0.32);
+}
+.b3-cursor.down {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: transparent;
+  border-width: 5px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .b3-cursor {
+    display: none !important;
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.font-mono-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}

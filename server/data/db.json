@@ -1,0 +1,153 @@
+{
+  "enquiries": [
+    {
+      "id": "ENQ-SEED-1",
+      "name": "Arjun Mehta",
+      "company": "NovaCPaaS India",
+      "email": "arjun@novacpaas.example",
+      "phone": "+91 98200 11223",
+      "interest": "Standard · Market Entry + Partner Sourcing",
+      "message": "Looking for 3 enterprise telecom and BFSI introductions in HCMC for Q1.",
+      "source": "deck-request",
+      "status": "Qualified",
+      "priority": "High",
+      "notes": "Scheduled discovery call with Lucy Vo.",
+      "createdAt": "2026-12-19T14:23:08.915Z",
+      "updatedAt": "2026-12-21T14:23:08.916Z"
+    },
+    {
+      "id": "ENQ-SEED-2",
+      "name": "Mei-Ling Wu",
+      "company": "TaiCloud Systems",
+      "email": "ml.wu@taicloud.example",
+      "phone": "+886 912 345 678",
+      "interest": "Basic · Market Entry Scan",
+      "message": "Need legal and competitor mapping for our cybersecurity SaaS entering Vietnam.",
+      "source": "readiness-quiz",
+      "status": "New",
+      "priority": "Medium",
+      "notes": "",
+      "createdAt": "2026-12-21T14:23:08.916Z",
+      "updatedAt": "2026-12-21T14:23:08.916Z"
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "SUB-1",
+      "email": "partners@apac-ventures.example",
+      "name": "APAC Ventures",
+      "source": "footer",
+      "createdAt": "2026-12-22T14:23:08.916Z"
+    },
+    {
+      "id": "SUB-2",
+      "email": "expansion@singatech.example",
+      "name": "SingaTech HQ",
+      "source": "deck-request",
+      "createdAt": "2026-12-22T14:23:08.916Z"
+    }
+  ],
+  "newsletters": [
+    {
+      "id": "NL-1",
+      "subject": "Vietnam Tech & FDI Market Pulse — Q1 Briefing",
+      "body": "Highlights from the World Mobile Broadband, Cloud & AI Summit in Hanoi and upcoming partner matching rounds.",
+      "audience": "All Subscribers",
+      "recipientCount": 2,
+      "sentAt": "2026-12-17T14:23:08.916Z"
+    }
+  ],
+  "planner": [
+    {
+      "id": "PLN-1",
+      "month": "2026-12",
+      "title": "Follow up with MobiFone & PSD stakeholders",
+      "owner": "Lucy Vo",
+      "category": "Enterprise BD",
+      "date": "2026-12-26",
+      "priority": "High",
+      "status": "Planned"
+    },
+    {
+      "id": "PLN-2",
+      "month": "2027-01",
+      "title": "India ↔ Vietnam Cybersecurity Roundtable Prep",
+      "owner": "B3matching Team",
+      "category": "Cross-Border Event",
+      "date": "2027-01-14",
+      "priority": "High",
+      "status": "Done"
+    },
+    {
+      "id": "PLN-3",
+      "month": "2027-01",
+      "title": "B-English Corporate Workshop Pitch Deck",
+      "owner": "B-English Lead",
+      "category": "B-English",
+      "date": "2027-01-22",
+      "priority": "Medium",
+      "status": "Done"
+    }
+  ],
+  "packages": [
+    {
+      "id": "basic",
+      "tier": "Basic",
+      "badge": "One-time fee",
+      "name": "Market Entry Scan",
+      "accent": "#43c0dc",
+      "featured": false,
+      "idealFor": "Teams validating Vietnam demand before investing in local outreach.",
+      "features": [
+        "Legal & business environment scan",
+        "Industry overview",
+        "Competitor mapping (top players)",
+        "Persona identification",
+        "Entry barriers analysis",
+        "Suggested entry model and strategy",
+        "1–3 strategic intro suggestions"
+      ],
+      "footnote": "Fast diagnostic clarity with actionable go-to-market direction."
+    },
+    {
+      "id": "standard",
+      "tier": "Standard",
+      "badge": "One-time fee · Most Popular",
+      "name": "Market Entry + Partner Sourcing",
+      "accent": "#ffd93b",
+      "featured": true,
+      "idealFor": "Companies ready to test commercial fit with real buyer conversations.",
+      "features": [
+        "Everything in Basic Market Entry Scan",
+        "1–3 qualified introductions",
+        "Meeting set-up & coordination",
+        "Market feedback loop",
+        "Basic commercial advisory"
+      ],
+      "addOn": {
+        "title": "Custom 5-Target Executive Meeting Package",
+        "detail": "Pre-qualification, outreach, scheduling, briefing and follow-up for your 5 key target accounts. Tailored pricing."
+      },
+      "footnote": "Built to convert market research into live decision-maker meetings."
+    },
+    {
+      "id": "premium",
+      "tier": "Premium",
+      "badge": "Monthly + success fee",
+      "name": "Vietnam Commercial Representative",
+      "accent": "#e4193b",
+      "featured": false,
+      "idealFor": "FDI firms seeking active on-ground execution without opening an entity yet.",
+      "features": [
+        "Your local commercial representative",
+        "Active business development",
+        "Pipeline building & client management",
+        "Negotiation and meeting support",
+        "Monthly report to Headquarters",
+        "On-ground execution across HCMC & Hanoi",
+        "5–10 targeted introductions"
+      ],
+      "footnote": "Success fee: % of deal value or fixed amount per closed deal."
+    }
+  ]
+}

@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>B3matching Asia — Welcome to Vietnam</title>
+<link rel="icon" type="image/png" href="/images/00-b3matching-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --peach: #f7d9c6;
+    --peach-mid: #fbe7da;
+    --peach-light: #fdf0e7;
+    --ink: #1d1a1c;
+    --muted: #5c5156;
+    --light-muted: #8a7f83;
+    --orange: #f39419;
+    --star: #f7c325;
+    --heart: #ff4d5e;
+    --ease: cubic-bezier(.65,0,.35,1);
+    --out: cubic-bezier(.16,1,.3,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--peach); scroll-behavior: smooth; }
+  body {
+    font-family: 'Urbanist', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f7d9c6 0%, #f7d9c6 115vh, #fbe7da 175vh, #fdf0e7 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    cursor: none;
+  }
+  a, button, input, select, [role="button"], .card, .thumb, .s-field, .cal-day { cursor: none !important; }
+
+  body.embed .nav, body.embed .site-footer { display: none !important; }
+  body.embed #cur { display: none !important; }
+  body.embed { cursor: auto; }
+  /* ── Custom grey dot cursor ── */
+  #cur {
+    position: fixed;
+    top: 0; left: 0;
+    width: 26px; height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background: rgba(72,62,68,.55);
+    border: 0 solid rgba(20,16,18,.9);
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-100px, -100px);
+    transition: width .25s var(--out), height .25s var(--out), margin .25s var(--out),
+                background .25s var(--out), border-width .2s var(--out);
+  }
+  #cur.hov { width: 38px; height: 38px; margin: -19px 0 0 -19px; background: rgba(72,62,68,.35); }
+  #cur.down {
+    width: 44px; height: 44px; margin: -22px 0 0 -22px;
+    background: transparent; border-width: 5px;
+  }
+  body.rec #cur { width: 50px; height: 50px; margin: -25px 0 0 -25px; }
+  body.rec #cur.hov { width: 58px; height: 58px; margin: -29px 0 0 -29px; }
+  body.rec #cur.down { width: 62px; height: 62px; margin: -31px 0 0 -31px; border-width: 7px; }
+  @media (hover: none) and (pointer: coarse) {
+    body { cursor: auto; }
+    a, button, input, select, [role="button"], .card, .thumb, .s-field, .cal-day { cursor: pointer !important; }
+    #cur { display: none; }
+  }
+
+  /* ── Navigation bar ── */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 74px;
+    padding: 0 clamp(20px, 9.5vw, 170px);
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 500;
+    color: rgba(255,255,255,.92);
+    border-bottom: 1px solid rgba(255,255,255,.28);
+    transition: background .5s ease, color .5s ease, border-color .5s ease, backdrop-filter .5s ease;
+  }
+  .nav.solid {
+    background: rgba(247,217,198,.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--ink);
+    border-bottom-color: rgba(29,26,28,.08);
+  }
+  .nav-left { display: flex; align-items: center; }
+  .brand {
+    font-weight: 300; font-size: 26px; letter-spacing: -.015em;
+    color: inherit; text-decoration: none; white-space: nowrap;
+  }
+  .nav-div {
+    width: 1px; height: 42px;
+    background: currentColor; opacity: .45;
+    margin: 0 28px;
+  }
+  .nav-sub {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12.5px; font-weight: 500; opacity: .9;
+    white-space: nowrap;
+  }
+  .nav-center { display: flex; align-items: center; gap: 44px; }
+  .nav-link {
+    position: relative; font-size: 14.5px; font-weight: 500;
+    color: inherit; text-decoration: none; padding: 4px 0;
+    white-space: nowrap;
+  }
+  .nav-link::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 1.5px; background: currentColor;
+    transform: scaleX(0); transform-origin: right;
+    transition: transform .38s var(--ease);
+  }
+  .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
+  .nav-right { display: flex; align-items: center; gap: 18px; }
+  .nav-host { font-size: 14px; font-weight: 500; color: inherit; text-decoration: none; white-space: nowrap; }
+  .nav-globe { display: inline-flex; opacity: .9; color: inherit; text-decoration: none; }
+  .nav-pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 5px 7px 5px 11px;
+    border: 1.5px solid currentColor;
+    border-radius: 9px;
+    background: transparent; color: inherit;
+    text-decoration: none;
+  }
+  .nav-user {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: currentColor;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-user svg { color: var(--peach); }
+  .nav:not(.solid) .nav-user svg { color: rgba(84,64,74,.9); }
+
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    width: 100%; height: 100vh; min-height: 680px;
+    overflow: hidden;
+    background: #3d2f36;
+  }
+  .slide-stack {
+    position: absolute; inset: 0;
+    will-change: transform;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    opacity: 0; pointer-events: none;
+    z-index: 1;
+  }
+  .slide.active { opacity: 1; z-index: 2; }
+  .slide.incoming { opacity: 1; z-index: 3; }
+  .slide-photo {
+    position: absolute; inset: -3%;
+    background-size: cover;
+    transform: scale(1.04);
+    will-change: transform;
+  }
+  .slide-tint {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(84,64,74,.42) 0%, rgba(84,64,74,.08) 26%, transparent 46%);
+    pointer-events: none;
+  }
+  .hero-title {
+    position: absolute;
+    font-weight: 700; text-transform: uppercase;
+    line-height: .9; letter-spacing: -.015em;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .t-line { display: block; overflow: hidden; padding-bottom: 4px; }
+  .t-word {
+    display: inline-block; margin-right: .22em;
+    transform: translateY(105%);
+    background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 36%, rgba(255,255,255,.16) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    transition: transform 1.15s var(--out);
+  }
+  .t-word:last-child { margin-right: 0; }
+  .hero.intro-ready .t-word { transform: translateY(0); }
+
+  /* Mist band riding the wipe edge */
+  #mistBand {
+    position: absolute; top: 0; bottom: 0;
+    width: 34vw; right: -34vw;
+    pointer-events: none; z-index: 5; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(255,236,226,.78) 0%, rgba(255,236,226,.35) 45%, transparent 72%);
+    filter: blur(10px);
+  }
+
+  /* Volumetric clouds (screen-blended) */
+  .cloud-bank {
+    position: absolute; left: -4%; right: -4%; bottom: -6%;
+    height: 78%;
+    z-index: 7;
+    pointer-events: none;
+    transform-origin: center bottom;
+    will-change: transform;
+  }
+  .cloud-layer {
+    position: absolute; inset: 0;
+    background-image: url('/images/clouds.webp');
+    background-size: cover;
+    background-position: center bottom;
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 38%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 38%);
+  }
+  .cloud-front { animation: driftFront 26s ease-in-out infinite alternate; }
+  .cloud-back {
+    opacity: .85;
+    transform: scaleX(-1);
+    animation: driftBack 34s ease-in-out infinite alternate;
+  }
+  @keyframes driftFront {
+    from { transform: translateX(-2.5%); }
+    to { transform: translateX(2.5%); }
+  }
+  @keyframes driftBack {
+    from { transform: scaleX(-1) translate(3%, 0); }
+    to { transform: scaleX(-1) translate(-3%, -4%); }
+  }
+  .cloud-top {
+    position: absolute; left: -4%; right: -4%; top: -30%; height: 80%;
+    z-index: 8; pointer-events: none; opacity: 0;
+    background-image: url('/images/clouds.webp');
+    background-size: cover; background-position: center bottom;
+    transform: scaleY(-1);
+    mix-blend-mode: screen;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 42%);
+    will-change: transform, opacity;
+  }
+  .hero-fade {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 46%;
+    z-index: 9; pointer-events: none;
+    background: linear-gradient(180deg, rgba(247,217,198,0) 0%, rgba(247,217,198,.45) 45%, rgba(247,217,198,.92) 82%, #f7d9c6 100%);
+  }
+
+  /* ── Right rail: concentric rings, thumbnails, connector, caption ── */
+  .rail {
+    position: absolute; inset: 0;
+    z-index: 12; pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .ring {
+    position: absolute; border-radius: 50%;
+    border: 1.6px solid rgba(255,255,255,.5);
+    opacity: 0;
+    transition: left .9s var(--ease), top .9s var(--ease), width .9s var(--ease), height .9s var(--ease), opacity .9s var(--out);
+  }
+  .hero.intro-ready .ring { opacity: 1; }
+  .thumb {
+    position: absolute; border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255,255,255,.92);
+    box-shadow: 0 10px 26px rgba(60,30,30,.28);
+    pointer-events: auto;
+    transform: scale(0);
+    transition: top .9s var(--ease), left .9s var(--ease), width .9s var(--ease), height .9s var(--ease),
+                transform .65s var(--out), box-shadow .3s ease;
+    background-size: cover; background-position: center;
+  }
+  .hero.intro-ready .thumb { transform: scale(1); }
+  .thumb:hover { transform: scale(1.07); box-shadow: 0 16px 34px rgba(50,24,24,.38); }
+  .thumb.active::after {
+    content: ""; position: absolute; inset: -9px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.55);
+    pointer-events: none;
+  }
+  .halo {
+    position: absolute; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.55);
+    pointer-events: none;
+    transition: top .9s var(--ease), left .9s var(--ease), width .9s var(--ease), height .9s var(--ease), opacity .6s;
+    opacity: 0;
+  }
+  .hero.intro-ready .halo { opacity: 1; }
+  .connector {
+    position: absolute; height: 3px; border-radius: 99px;
+    background: #fff;
+    transform-origin: right center;
+    transform: scaleX(0);
+    transition: transform .55s var(--out), top .9s var(--ease), left .9s var(--ease), width .9s var(--ease);
+  }
+  .connector.show { transform: scaleX(1); }
+  .caption {
+    position: absolute;
+    display: flex; align-items: center; gap: 16px;
+    color: #fff; text-align: right;
+    transition: top .9s var(--ease), right .9s var(--ease);
+  }
+  .cap-text {
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path .9s var(--out);
+  }
+  .caption.show .cap-text { clip-path: inset(0 0 0 0); }
+  .cap-text h3 {
+    font-weight: 300;
+    font-size: clamp(26px, 2.75vw, 40px);
+    line-height: 1.08;
+    text-shadow: 0 4px 18px rgba(45,26,30,.35);
+    white-space: nowrap;
+  }
+  .cap-text p {
+    font-size: clamp(12px, 1vw, 14.5px);
+    opacity: .88; max-width: 250px;
+    margin: 6px 0 0 auto; line-height: 1.45;
+    text-shadow: 0 2px 12px rgba(45,26,30,.35);
+  }
+  .cap-bar {
+    width: 3px; min-height: 84px; height: 6.5vw;
+    border-radius: 99px; background: #fff;
+    transform-origin: top center;
+    transform: scaleY(0);
+    transition: transform .6s var(--out);
+    flex-shrink: 0;
+  }
+  .caption.show .cap-bar { transform: scaleY(1); }
+
+  /* ── Search bar ── */
+  .search-wrap {
+    position: absolute;
+    left: 50%; bottom: calc(20vh + 2px);
+    width: min(900px, calc(100% - 40px));
+    transform: translate(-50%, 30px);
+    opacity: 0;
+    z-index: 30;
+    transition: transform 1s var(--out), opacity 1s var(--out);
+  }
+  .hero.intro-ready .search-wrap { transform: translate(-50%, 0); opacity: 1; }
+  .search-bar {
+    height: 90px;
+    border-radius: 26px;
+    background: rgba(255,255,255,.93);
+    box-shadow: 0 18px 60px rgba(120,70,60,.16);
+    padding: 9px 14px;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr 1fr auto;
+    align-items: center;
+    gap: 6px;
+  }
+  .s-field {
+    height: 72px; border-radius: 14px;
+    padding: 0 18px;
+    display: flex; align-items: center; gap: 11px;
+    transition: background .25s ease, box-shadow .25s ease;
+    position: relative;
+    user-select: none;
+  }
+  .s-field:hover, .s-field.active {
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(120,80,70,.14);
+  }
+  .s-field svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--muted); }
+  .s-label { font-size: 21px; font-weight: 500; line-height: 1.1; color: var(--ink); white-space: nowrap; }
+  .s-sub { font-size: 13px; color: var(--light-muted); margin-top: 2px; white-space: nowrap; }
+  .s-send {
+    width: 40px; height: 40px; border-radius: 11px;
+    background: var(--ink); border: 0; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    margin-left: 6px;
+    transition: transform .25s var(--out);
+  }
+  .s-send:hover { transform: scale(1.1) rotate(-8deg); }
+
+  /* Popovers */
+  .popover {
+    position: absolute; top: calc(100% + 12px);
+    background: #fff; border-radius: 18px;
+    box-shadow: 0 24px 64px rgba(80,40,35,.2);
+    padding: 18px; z-index: 60;
+    opacity: 0; transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .25s var(--out), transform .25s var(--out);
+  }
+  .popover.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+  #calPop { left: 26%; }
+  #guestPop { right: 0; min-width: 260px; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .cal-head button {
+    width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(29,26,28,.12);
+    background: #fff; font-size: 16px; color: var(--ink);
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 34px); gap: 3px; text-align: center; }
+  .cal-dow { font-size: 11px; font-weight: 600; color: var(--light-muted); padding: 4px 0; }
+  .cal-day {
+    width: 34px; height: 34px; border-radius: 9px;
+    border: 0; background: transparent; font-size: 13px; color: var(--ink);
+    font-family: inherit;
+    transition: background .15s, color .15s;
+  }
+  .cal-day:hover:not(:disabled) { background: rgba(247,217,198,.55); }
+  .cal-day.in-range { background: rgba(247,217,198,.55); border-radius: 4px; }
+  .cal-day.sel { background: var(--ink); color: #fff; font-weight: 600; }
+  .cal-day:disabled { opacity: .28; }
+  .guest-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .guest-row + .guest-row { border-top: 1px solid rgba(29,26,28,.08); }
+  .guest-row strong { display: block; font-size: 14px; }
+  .guest-row small { color: var(--light-muted); font-size: 12px; }
+  .stepper { display: flex; align-items: center; gap: 12px; }
+  .stepper button {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1.4px solid rgba(29,26,28,.22); background: #fff;
+    font-size: 16px; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Popover option list */
+  .opt-list { display: flex; flex-direction: column; gap: 4px; min-width: 220px; }
+  .opt-btn {
+    width: 100%; text-align: left; padding: 10px 14px;
+    border-radius: 10px; border: 0; background: transparent;
+    font-family: inherit; font-size: 13.5px; font-weight: 500;
+    color: var(--ink); transition: background .15s;
+  }
+  .opt-btn:hover, .opt-btn.sel { background: rgba(247,217,198,.62); font-weight: 700; }
+
+  /* Business About & Gallery (standalone view) */
+  .biz-info {
+    position: relative; z-index: 15;
+    padding: 0 clamp(20px, 9.5vw, 170px) 72px;
+  }
+  body.embed .biz-info, body.embed .gal-section { display: none !important; }
+  .biz-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+  .biz-card {
+    background: rgba(255,255,255,.86); border: 1px solid rgba(29,26,28,.08);
+    border-radius: 20px; padding: 26px; box-shadow: 0 12px 30px rgba(110,60,50,.08);
+  }
+  .biz-card h3 { font-family: 'Gilda Display', Georgia, serif; font-size: 22px; margin-bottom: 8px; }
+  .biz-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+  .biz-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+  .biz-pill {
+    padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: rgba(247,217,198,.65); color: var(--ink);
+  }
+  .gal-section {
+    position: relative; z-index: 15;
+    padding: 0 clamp(20px, 9.5vw, 170px) 92px;
+  }
+  .gal-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px;
+  }
+  .gal-item {
+    position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 24px rgba(110,60,50,.14); background: #2d2528;
+  }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--out); }
+  .gal-item:hover img { transform: scale(1.06); }
+  .gal-cap {
+    position: absolute; inset: auto 0 0 0; padding: 22px 12px 10px;
+    background: linear-gradient(180deg, transparent 0%, rgba(20,16,18,.82) 100%);
+    color: #fff; font-size: 12px; font-weight: 600;
+  }
+  @media (max-width: 1000px) {
+    .biz-grid { grid-template-columns: 1fr; }
+    .gal-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  /* ── Recommended section ── */
+  .stays {
+    position: relative; z-index: 15;
+    margin-top: -17vh;
+    padding: 0 clamp(20px, 9.5vw, 170px) 96px;
+  }
+  .stays-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px; gap: 16px;
+  }
+  .stays-head h2 {
+    font-family: 'Gilda Display', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(26px, 2.45vw, 36px);
+    color: var(--ink);
+  }
+  .see-all {
+    padding: 8px 22px; border-radius: 20px;
+    border: 1.4px solid var(--ink);
+    background: transparent; color: var(--ink);
+    font-family: inherit; font-size: 13.5px; font-weight: 500;
+    text-decoration: none;
+    transition: background .25s ease, color .25s ease;
+    white-space: nowrap;
+  }
+  .see-all:hover { background: var(--ink); color: #fff; }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(14px, 2.2vw, 30px);
+  }
+  .card {
+    position: relative;
+    aspect-ratio: 203 / 268;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(110,60,50,.16);
+    background: #2f2629;
+    opacity: 0; transform: translateY(40px);
+    transition: transform .6s var(--out), opacity .7s var(--out), box-shadow .35s ease;
+  }
+  .card.in-view { opacity: 1; transform: translateY(0); }
+  .card:hover { transform: translateY(-6px); box-shadow: 0 22px 46px rgba(90,45,38,.26); }
+  .card img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s var(--out);
+  }
+  .card:hover img { transform: scale(1.07); }
+  .card-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(20,16,18,.12) 0%, transparent 40%, rgba(20,16,18,.82) 100%);
+    pointer-events: none;
+  }
+  .card-price {
+    position: absolute; top: 12px; left: 12px;
+    padding: 5px 10px; border-radius: 6px;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(6px);
+    font-size: 11.5px; font-weight: 700; color: var(--ink);
+  }
+  .card-price span { opacity: .6; font-weight: 500; }
+  .heart-btn {
+    position: absolute; top: 12px; right: 12px;
+    width: 30px; height: 30px; border-radius: 50%;
+    background: #fff; border: 0;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,.15);
+    transition: transform .25s var(--out);
+    z-index: 3;
+  }
+  .heart-btn.pop { animation: heartPop .38s var(--out); }
+  @keyframes heartPop { 0%{transform:scale(1)} 45%{transform:scale(1.35)} 100%{transform:scale(1)} }
+  .card-info {
+    position: absolute; left: 14px; right: 14px; bottom: 14px;
+    color: #fff; z-index: 2;
+  }
+  .card-info h3 { font-size: 15.5px; font-weight: 600; line-height: 1.25; }
+  .card-loc { display: flex; align-items: center; gap: 4px; font-size: 11.5px; opacity: .86; margin-top: 3px; }
+  .card-stars { display: flex; align-items: center; gap: 2px; margin-top: 6px; font-size: 11.5px; font-weight: 600; }
+  .card-stars span { margin-left: 5px; }
+
+  /* Footer */
+  .site-footer {
+    padding: 40px clamp(20px, 9.5vw, 170px) 60px;
+    border-top: 1px solid rgba(29,26,28,.08);
+    display: flex; flex-wrap: wrap; gap: 16px;
+    align-items: center; justify-content: space-between;
+    font-size: 13px; color: var(--muted);
+  }
+  .site-footer a { color: var(--ink); text-decoration: none; font-weight: 600; }
+
+  /* ── Shared-element flying image ── */
+  #flyImg {
+    position: fixed; z-index: 800;
+    object-fit: cover; pointer-events: none;
+    box-shadow: 0 24px 60px rgba(60,30,25,.28);
+    display: none;
+  }
+
+  /* ── Detail Page ── */
+  #detail {
+    position: fixed; inset: 0; z-index: 420;
+    background: #fff;
+    overflow-y: auto;
+    opacity: 0; pointer-events: none;
+    transition: opacity .55s ease;
+  }
+  #detail.open { opacity: 1; pointer-events: auto; }
+  .det-band {
+    position: absolute; top: 0; left: 0; right: 0; height: 290px;
+    background: var(--peach); z-index: 0;
+  }
+  .det-inner {
+    position: relative; z-index: 1;
+    padding: 98px clamp(20px, 9.5vw, 170px) 80px;
+  }
+  .breadcrumb {
+    font-size: 12.5px; color: var(--ink);
+    margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  }
+  .breadcrumb a { color: var(--ink); text-decoration: none; font-weight: 600; }
+  .breadcrumb .cur { color: var(--muted); }
+  .det-cols {
+    display: grid; grid-template-columns: 1.18fr 1fr;
+    gap: clamp(28px, 4vw, 56px); align-items: start;
+  }
+  .det-main-wrap {
+    position: relative; aspect-ratio: 512 / 445;
+    border-radius: 10px; overflow: hidden;
+    background: #ebe4df;
+  }
+  .det-main-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .det-main-wrap.hide-img img { opacity: 0; }
+  .det-thumbs {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-top: 16px;
+  }
+  .det-thumb {
+    position: relative; aspect-ratio: 1 / 1;
+    border-radius: 10px; overflow: hidden;
+    transition: transform .3s var(--out);
+  }
+  .det-thumb:hover { transform: translateY(-4px); }
+  .det-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .det-thumb .more {
+    position: absolute; inset: 0;
+    background: rgba(20,16,18,.52); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; font-weight: 600;
+  }
+  .det-rise { opacity: 0; transform: translateY(26px); transition: opacity .6s var(--out), transform .6s var(--out); }
+  #detail.show-content .det-rise { opacity: 1; transform: translateY(0); }
+  .det-title {
+    font-family: 'Gilda Display', Georgia, serif;
+    font-weight: 400; font-size: clamp(30px, 3vw, 38px); line-height: 1.12;
+  }
+  .det-host {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted); margin-top: 10px;
+  }
+  .det-host img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; }
+  .det-about-h {
+    font-family: 'Gilda Display', Georgia, serif;
+    font-weight: 400; font-size: 21px; margin-top: 22px;
+  }
+  .det-about-p { font-size: 14px; color: var(--muted); line-height: 1.65; margin-top: 8px; }
+  .book-card {
+    margin-top: 22px; background: #fff; border-radius: 18px;
+    box-shadow: 0 18px 50px rgba(90,50,40,.12);
+    border: 1px solid rgba(29,26,28,.06);
+    padding: 20px;
+  }
+  .book-price { font-size: 26px; font-weight: 700; }
+  .book-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .book-dates {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    background: #f5f2f0; border-radius: 12px; padding: 12px 14px; margin-top: 14px;
+    font-size: 12.5px;
+  }
+  .book-dates small { display: block; color: var(--light-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .book-guests {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-top: 14px; font-size: 13.5px;
+  }
+  .book-btn {
+    width: 100%; margin-top: 16px;
+    padding: 13px 20px; border-radius: 999px;
+    background: var(--orange); color: #fff; border: 0;
+    font-family: inherit; font-size: 15px; font-weight: 700;
+    transition: background .25s ease, transform .2s var(--out);
+  }
+  .book-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+  .book-btn.booked { background: #1f9d55; }
+  .rating-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    border-top: 1px solid rgba(29,26,28,.1);
+    border-bottom: 1px solid rgba(29,26,28,.1);
+    padding: 16px 0; margin-top: 22px;
+  }
+  .avatars { display: flex; }
+  .avatars img {
+    width: 38px; height: 38px; border-radius: 50%;
+    object-fit: cover; object-position: 50% 20%;
+    border: 2px solid #fff; margin-left: -10px;
+  }
+  .avatars img:first-child { margin-left: 0; }
+  .amen-h { font-family: 'Gilda Display', Georgia, serif; font-size: 20px; margin-top: 22px; }
+  .amen-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 10px;
+    margin-top: 14px; font-size: 12.5px; color: var(--muted);
+  }
+  .amen-item { display: flex; align-items: center; gap: 8px; }
+  .amen-item svg { width: 17px; height: 17px; color: var(--ink); flex-shrink: 0; }
+  .similar-h {
+    font-family: 'Gilda Display', Georgia, serif;
+    font-weight: 400; font-size: clamp(24px, 2.2vw, 32px);
+    margin: 68px 0 24px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 1000px) {
+    .nav-center, .nav-host, .nav-div, .nav-sub { display: none; }
+    .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    .det-cols { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .caption, .connector { display: none !important; }
+    .hero-title { white-space: normal !important; width: 80vw; font-size: 13vw !important; left: 6vw !important; }
+    .search-wrap { bottom: 16vh; }
+    .search-bar { height: auto; grid-template-columns: 1fr 1fr; padding: 10px; border-radius: 20px; }
+    .s-field { height: 58px; padding: 0 12px; }
+    .s-label { font-size: 16px; }
+    .s-send { grid-column: span 2; width: 100%; margin: 4px 0 0; height: 44px; }
+    #calPop { left: 0; right: 0; margin: 0 auto; width: fit-content; }
+    .stays { margin-top: -8vh; }
+    .amen-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<img id="flyImg" alt="" />
+
+<!-- Fixed Navigation -->
+<header class="nav" id="nav">
+  <div class="nav-left">
+    <a href="#" class="brand" id="logoHome">B3matching Asia</a>
+    <span class="nav-div"></span>
+    <span class="nav-sub">
+      Vietnam GTM
+      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </span>
+  </div>
+  <nav class="nav-center" aria-label="Main">
+    <a href="#stays" class="nav-link">Packages</a>
+    <a href="/sectors" class="nav-link">Where to go</a>
+    <a href="/contact" class="nav-link">Contact Us</a>
+  </nav>
+  <div class="nav-right">
+    <a href="/b-english" class="nav-host">B-English</a>
+    <a href="/" class="nav-globe" title="Switch to Full Multi-Page 3D Site" aria-label="3D Globe Site">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+    </a>
+    <a href="/admin" class="nav-pill" title="Admin Studio & Mini-CRM">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <span class="nav-user">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+      </span>
+    </a>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="slide-stack" id="slideStack"></div>
+  <div id="mistBand"></div>
+
+  <!-- Volumetric screen-blended drifting clouds -->
+  <div class="cloud-bank" id="cloudBank">
+    <div class="cloud-layer cloud-back"></div>
+    <div class="cloud-layer cloud-front"></div>
+  </div>
+  <div class="cloud-top" id="cloudTop"></div>
+  <div class="hero-fade"></div>
+
+  <!-- Right rail: concentric rings + thumbnails + connector + caption -->
+  <div class="rail" id="rail">
+    <div class="ring" id="ringOuter"></div>
+    <div class="ring" id="ringInner"></div>
+    <div class="halo" id="activeHalo"></div>
+    <div class="connector" id="connector"></div>
+    <div class="caption" id="caption">
+      <div class="cap-text">
+        <h3 id="capTitle"></h3>
+        <p id="capDesc"></p>
+      </div>
+      <div class="cap-bar"></div>
+    </div>
+  </div>
+
+  <!-- Floating B2B Vietnam Market-Entry Inquiry Bar -->
+  <div class="search-wrap" id="searchWrap">
+    <div class="search-bar">
+      <div class="s-field active" data-field="hub" id="fHub">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        <div>
+          <div class="s-label">Target Hub</div>
+          <div class="s-sub" id="hubLabel">HCMC &amp; Hanoi</div>
+        </div>
+      </div>
+      <div class="s-field" data-field="service" id="fService">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        <div>
+          <div class="s-label">Service</div>
+          <div class="s-sub" id="serviceLabel">Partner Sourcing</div>
+        </div>
+      </div>
+      <div class="s-field" data-field="sector" id="fSector">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg>
+        <div>
+          <div class="s-label">Sector</div>
+          <div class="s-sub" id="sectorLabel">SaaS | CPaaS</div>
+        </div>
+      </div>
+      <div class="s-field" data-field="timeline" id="fTimeline">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <div>
+          <div class="s-label">Timeline</div>
+          <div class="s-sub" id="timelineLabel">1–3 months</div>
+        </div>
+      </div>
+      <button class="s-send" id="sendBtn" aria-label="Explore matched market entry programs">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </div>
+
+    <!-- Reusable B2B Picker Popover -->
+    <div class="popover" id="b2bPop">
+      <div class="opt-list" id="b2bOptList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Programs Grid -->
+<section class="stays" id="stays">
+  <div class="stays-head">
+    <h2>Market Entry Programs &amp; Focus Areas</h2>
+    <a href="/services" class="see-all">See All</a>
+  </div>
+  <div class="grid-4" id="cardsGrid"></div>
+</section>
+
+<!-- Business Overview & Value Proposition (standalone /cinematic.html) -->
+<section class="biz-info" id="aboutBiz">
+  <div class="stays-head">
+    <h2>About B3matching Asia</h2>
+    <a href="/about" class="see-all">Learn More</a>
+  </div>
+  <p style="max-width:720px;font-size:15.5px;color:var(--muted);line-height:1.68">
+    We help foreign companies enter Vietnam by combining market intelligence, business development execution, and strategic local introductions. Acting as your dedicated commercial partner — not just a consultant — we connect international firms with trusted enterprises, telecom operators, banks, hospitals, and government ecosystems.
+  </p>
+  <div class="biz-grid">
+    <div class="biz-card">
+      <h3>Mission</h3>
+      <p>Connect businesses with the right opportunities, people and ecosystems for sustainable growth in Vietnam.</p>
+      <div class="biz-pills">
+        <span class="biz-pill">10+ yrs Vietnam Tech &amp; BD</span>
+        <span class="biz-pill">30+ yrs Partner Network</span>
+      </div>
+    </div>
+    <div class="biz-card">
+      <h3>Who We Serve</h3>
+      <p>Tailored market entry and on-ground execution for international B2B growth teams and investors.</p>
+      <div class="biz-pills">
+        <span class="biz-pill">SaaS | CPaaS FDI</span>
+        <span class="biz-pill">Technology FDI</span>
+        <span class="biz-pill">Investment &amp; M&amp;A</span>
+      </div>
+    </div>
+    <div class="biz-card">
+      <h3>Focus Sectors &amp; Corridors</h3>
+      <p>Active enterprise relationships across Vietnam linked to regional tech ecosystems.</p>
+      <div class="biz-pills">
+        <span class="biz-pill">Aviation</span>
+        <span class="biz-pill">BFSI</span>
+        <span class="biz-pill">Government</span>
+        <span class="biz-pill">Healthcare</span>
+        <span class="biz-pill">Start-ups</span>
+        <span class="biz-pill">India · Singapore · Taiwan</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Real On-The-Ground Photo Gallery (standalone /cinematic.html) -->
+<section class="gal-section" id="gallery">
+  <div class="stays-head">
+    <h2>On the Ground in Vietnam &amp; APAC</h2>
+    <a href="/sectors" class="see-all">All Activities</a>
+  </div>
+  <div class="gal-grid" id="galGrid"></div>
+</section>
+
+<footer class="site-footer">
+  <span>© 2026 B3matching Asia · 222 Dien Bien Phu, D3 &amp; QTSC 1, D12, Ho Chi Minh City</span>
+  <span>
+    <a href="/">Full 3D Globe Site</a> ·
+    <a href="/admin">Admin CRM</a> ·
+    <a href="mailto:partnerships@b3matching.asia">partnerships@b3matching.asia</a>
+  </span>
+</footer>
+
+<!-- Shared-element Detail Page -->
+<div id="detail" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="det-band"></div>
+  <div class="det-inner">
+    <div class="breadcrumb det-rise" style="transition-delay:.25s">
+      <a href="#" id="crumbHome">Home</a> › <span>Market Entry</span> › <span>Programs</span> ›
+      <span class="cur" id="crumbCur"></span>
+    </div>
+    <div class="det-cols">
+      <div>
+        <div class="det-main-wrap hide-img" id="detMainWrap">
+          <img id="detMainImg" alt="" />
+          <button class="heart-btn" id="detHeart" aria-label="Save program"></button>
+        </div>
+        <div class="det-thumbs det-rise" style="transition-delay:.32s" id="detThumbs"></div>
+      </div>
+      <div>
+        <h1 class="det-title det-rise" style="transition-delay:.28s" id="detTitle"></h1>
+        <div class="det-host det-rise" style="transition-delay:.34s">
+          Led by <img src="/images/20-lucy-vo.jpg" alt="Lucy Vo" /> <strong>Lucy Vo</strong>
+        </div>
+        <h3 class="det-about-h det-rise" style="transition-delay:.39s" id="detAboutH"></h3>
+        <p class="det-about-p det-rise" style="transition-delay:.44s" id="detAboutP"></p>
+
+        <div class="book-card det-rise" style="transition-delay:.49s">
+          <div class="book-price" id="detPrice"></div>
+          <div class="book-dates">
+            <div><small>Target Hub</small><strong id="detHub">HCMC &amp; Hanoi</strong></div>
+            <div><small>Focus Sector</small><strong id="detSector">SaaS | CPaaS</strong></div>
+          </div>
+          <div class="book-guests">
+            <span>Timeline</span>
+            <strong id="detTimeline" style="font-size:13px">1–3 months</strong>
+          </div>
+          <button class="book-btn" id="bookBtn">Request Proposal</button>
+        </div>
+
+        <div class="rating-row det-rise" style="transition-delay:.55s">
+          <div>
+            <strong>4.9</strong> <span style="color:var(--muted);font-size:13px">(128 partner reviews)</span>
+            <div id="detStars" style="display:flex;gap:2px;margin-top:4px"></div>
+          </div>
+          <div class="avatars">
+            <img src="/images/20-lucy-vo.jpg" alt="Partner" />
+            <img src="/images/17-mc-lucy-hosting-the-awards-ceremony.jpg" alt="Partner" />
+            <img src="/images/07-business-networking-event.jpg" alt="Partner" />
+          </div>
+          <a href="/contact" class="see-all" style="padding:6px 16px;font-size:12.5px">Inquire</a>
+        </div>
+
+        <h3 class="amen-h det-rise" style="transition-delay:.6s">Included Highlights</h3>
+        <div class="amen-grid det-rise" style="transition-delay:.65s">
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18"/></svg> APAC Access</div>
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> Warm Intros</div>
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg> HCMC &amp; Hanoi</div>
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg> Verified Leads</div>
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg> HQ Reporting</div>
+          <div class="amen-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Bilingual Support</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="similar-h">Similar Market Entry Programs</h2>
+    <div class="grid-4" id="similarGrid"></div>
+  </div>
+</div>
+
+<script>
+const SLIDES = [
+  {
+    id: 0,
+    photo: '/images/bg/home-hero.jpg',
+    pos: 'center 62%',
+    lines: ['WELCOME TO VIETNAM'],
+    size: '7.4vw', left: '2.6vw', top: 'calc(74px + 3.2vh)', lh: '.9',
+    capTitle: 'Discover Vietnam',
+    capDesc: "Discover Vietnam's fastest commercial entry paths with local intelligence and trusted introductions.",
+    thumbIdx: 2, // bottom lit
+  },
+  {
+    id: 1,
+    photo: '/images/bg/services-hero.jpg',
+    pos: 'center 55%',
+    lines: ['PARTNER TO SCALE'],
+    size: '7.8vw', left: '2.6vw', top: 'calc(74px + 3.2vh)', lh: '.9',
+    capTitle: 'Packages & Advisory',
+    capDesc: 'Market entry scans, partner sourcing, and dedicated Vietnam commercial representation picked for you.',
+    thumbIdx: 1, // middle lit
+  },
+  {
+    id: 2,
+    photo: '/images/bg/sectors-hero.jpg',
+    pos: 'center 40%',
+    lines: ['EXPLORE', 'VIETNAM'],
+    size: '9.6vw', left: '7vw', top: 'calc(74px + 5vh)', lh: '.95',
+    capTitle: 'Focus Sectors',
+    capDesc: 'Aviation, BFSI, Government, Healthcare, and Start-ups across HCMC, Hanoi, India & Singapore.',
+    thumbIdx: 0, // top lit
+  },
+];
+
+// Top → Middle → Bottom thumbnails
+const THUMBS = [
+  { slideIdx: 2, img: '/images/01-b3matching-team-at-the-world-mobile-broa.jpg', label: 'Explore Vietnam' },
+  { slideIdx: 1, img: '/images/02-meeting-at-psd.jpg', label: 'Partner Sourcing' },
+  { slideIdx: 0, img: '/images/08-ho-chi-minh-city-skyline-at-night.jpg', label: 'Discover Vietnam' },
+];
+
+const CARDS = [
+  { id: 1, name: 'Market Entry Scan', area: 'Basic · HCMC & Hanoi', price: 'One-time', unit: '/scan', rating: '4,9', img: '/images/08-ho-chi-minh-city-skyline-at-night.jpg', desc: 'Legal & business environment scan, competitor mapping, buyer persona identification, entry barriers analysis, and 1–3 strategic introduction suggestions.' },
+  { id: 2, name: 'Partner Sourcing Pack', area: 'Standard · District 3, HCMC', price: 'One-time', unit: '/pack', rating: '4,9', img: '/images/02-meeting-at-psd.jpg', desc: 'Everything in Basic plus 1–3 qualified introductions, meeting set-up, real market feedback loops, and optional 5-target executive meeting add-on.' },
+  { id: 3, name: 'Commercial Representative', area: 'Premium · Vietnam-Wide', price: 'Monthly', unit: '+success', rating: '5,0', img: '/images/03-mobifone-visit.jpg', desc: 'Your dedicated on-ground Vietnam commercial representative handling active BD, pipeline building, negotiation support, monthly HQ reporting, and 5–10 introductions.' },
+  { id: 4, name: 'Aviation & Mobility GTM', area: 'Enterprise · Hanoi & HCMC', price: 'Advisory', unit: '/custom', rating: '4,8', img: '/images/bg/sectors-hero.jpg', desc: 'Tailored stakeholder access, pilot scoping, and partnership coordination for aviation technology, operations, and digital infrastructure providers.' },
+  { id: 5, name: 'BFSI & Cybersecurity', area: 'India ↔ Vietnam Corridor', price: 'Matching', unit: '/sprint', rating: '4,9', img: '/images/19-group-photo-at-the-international-cyberse.jpg', desc: 'Connecting SaaS, CPaaS, and cybersecurity leaders from India and APAC directly with Vietnamese banks, insurers, and enterprise CISOs.' },
+  { id: 6, name: 'Tech & AI Summit Mission', area: 'Hanoi, Vietnam', price: 'Delegation', unit: '/event', rating: '4,9', img: '/images/01-b3matching-team-at-the-world-mobile-broa.jpg', desc: 'On-the-ground executive representation and curated side meetings at flagship Vietnam telecom, cloud, and AI summits.' },
+  { id: 7, name: 'WISE Ecosystem Access', area: 'QTSC 1 · District 12', price: 'Innovation', unit: '/cohort', rating: '4,8', img: '/images/04-wise-hcmc-2025.jpg', desc: 'Direct entry into Ho Chi Minh City’s innovation, startup, and technology park ecosystem including QTSC 1 showcases and channel partners.' },
+  { id: 8, name: 'B-English Corporate', area: 'TESOL & Talent Solutions', price: 'Training', unit: '/team', rating: '4,9', img: '/images/21-b-english-tesol-graduation-ceremony.jpg', desc: 'Executive English workshops, IELTS/TOEIC prep, career coaching, and recruitment support helping Vietnam teams collaborate seamlessly with global HQ.' },
+];
+
+const PREVIEW_THUMBS = [
+  '/images/02-meeting-at-psd.jpg',
+  '/images/03-mobifone-visit.jpg',
+  '/images/16-delegates-and-guests-at-the-gala-dinner.jpg',
+];
+
+const STAR_SVG = (fill = '#f7c325') => `<svg width="11" height="11" viewBox="0 0 24 24" fill="${fill}"><path d="m12 2 2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>`;
+const HEART_SVG = (filled) => `<svg width="15" height="15" viewBox="0 0 24 24" fill="${filled ? '#ff4d5e' : 'none'}" stroke="${filled ? '#ff4d5e' : '#1d1a1c'}" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>`;
+
+// ── Embed Mode (when rendered inside React HomePage iframe) ──
+if (location.search.includes('embed=1')) {
+  document.body.classList.add('embed');
+  document.querySelectorAll('a[href^="/"]').forEach((a) => a.setAttribute('target', '_top'));
+}
+// ── Custom Cursor ──
+if (location.search.includes('rec')) document.body.classList.add('rec');
+const cur = document.getElementById('cur');
+window.addEventListener('pointermove', (e) => {
+  cur.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+});
+window.addEventListener('pointerdown', () => cur.classList.add('down'));
+window.addEventListener('pointerup', () => cur.classList.remove('down'));
+document.addEventListener('pointerover', (e) => {
+  const hit = e.target.closest('a,button,.card,.thumb,.s-field,.cal-day,[role="button"]');
+  cur.classList.toggle('hov', !!hit);
+});
+
+// ── Build Slides ──
+const slideStack = document.getElementById('slideStack');
+const slideEls = SLIDES.map((s, idx) => {
+  const el = document.createElement('div');
+  el.className = 'slide' + (idx === 0 ? ' active' : '');
+  const titleHtml = s.lines.map((line) => {
+    const words = line.split(' ').map((w, wi) =>
+      `<span class="t-word" style="transition-delay:${(wi * 90)}ms">${w}</span>`
+    ).join(' ');
+    return `<span class="t-line">${words}</span>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="slide-photo" style="background-image:url('${s.photo}');background-position:${s.pos}"></div>
+    <div class="slide-tint"></div>
+    <div class="hero-title" style="font-size:${s.size};left:${s.left};top:${s.top};line-height:${s.lh}">${titleHtml}</div>
+  `;
+  slideStack.appendChild(el);
+  return el;
+});
+
+// ── Build Thumbnails ──
+const rail = document.getElementById('rail');
+const thumbEls = THUMBS.map((t, i) => {
+  const el = document.createElement('div');
+  el.className = 'thumb';
+  el.style.backgroundImage = `url('${t.img}')`;
+  el.style.backgroundPosition = i === 0 ? '50% 78%' : 'center';
+  el.style.transitionDelay = `${350 + i * 140}ms`;
+  el.setAttribute('role', 'button');
+  el.setAttribute('aria-label', t.label);
+  el.addEventListener('click', () => goToSlide(t.slideIdx, true));
+  rail.appendChild(el);
+  return el;
+});
+
+const ringInner = document.getElementById('ringInner');
+const ringOuter = document.getElementById('ringOuter');
+const activeHalo = document.getElementById('activeHalo');
+const connector = document.getElementById('connector');
+const caption = document.getElementById('caption');
+const capTitle = document.getElementById('capTitle');
+const capDesc = document.getElementById('capDesc');
+const mistBand = document.getElementById('mistBand');
+
+let current = 0;
+let isWiping = false;
+let autoTimer = null;
+let kenStart = performance.now();
+let ptrX = 0, ptrY = 0;
+
+function layoutRail(slideIdx) {
+  const vw = window.innerWidth;
+  const heroH = document.getElementById('hero').offsetHeight;
+  const litIdx = SLIDES[slideIdx].thumbIdx;
+  const cx = vw * 0.855;
+  const activeSz = Math.min(190, Math.max(96, vw * 0.113));
+  const inactiveSz = Math.min(92, Math.max(46, vw * 0.054));
+  const gap = Math.max(8, vw * 0.009);
+  let y = 74 + heroH * 0.085;
+  let activeCenterY = 0;
+
+  thumbEls.forEach((el, i) => {
+    const isAct = i === litIdx;
+    const sz = isAct ? activeSz : inactiveSz;
+    el.style.width = sz + 'px';
+    el.style.height = sz + 'px';
+    el.style.left = (cx - sz / 2) + 'px';
+    el.style.top = y + 'px';
+    el.classList.toggle('active', isAct);
+    if (isAct) activeCenterY = y + sz / 2;
+    y += sz + gap;
+  });
+
+  // Concentric rings centered on active thumbnail
+  const rIn = activeSz / 2 + vw * 0.05;
+  const rOut = activeSz / 2 + vw * 0.108;
+  ringInner.style.width = (rIn * 2) + 'px';
+  ringInner.style.height = (rIn * 2) + 'px';
+  ringInner.style.left = (cx - rIn) + 'px';
+  ringInner.style.top = (activeCenterY - rIn) + 'px';
+
+  ringOuter.style.width = (rOut * 2) + 'px';
+  ringOuter.style.height = (rOut * 2) + 'px';
+  ringOuter.style.left = (cx - rOut) + 'px';
+  ringOuter.style.top = (activeCenterY - rOut) + 'px';
+
+  activeHalo.style.width = (activeSz + 18) + 'px';
+  activeHalo.style.height = (activeSz + 18) + 'px';
+  activeHalo.style.left = (cx - activeSz / 2 - 9) + 'px';
+  activeHalo.style.top = (activeCenterY - activeSz / 2 - 9) + 'px';
+
+  const connW = Math.max(40, vw * 0.047);
+  const connLeft = cx - activeSz / 2 - vw * 0.008 - connW;
+  connector.style.width = connW + 'px';
+  connector.style.left = connLeft + 'px';
+  connector.style.top = (activeCenterY - 1.5) + 'px';
+
+  caption.style.right = (vw - connLeft + Math.max(16, vw * 0.012)) + 'px';
+  caption.style.top = (activeCenterY - 50) + 'px';
+}
+
+function updateCaption(slideIdx) {
+  capTitle.textContent = SLIDES[slideIdx].capTitle;
+  capDesc.textContent = SLIDES[slideIdx].capDesc;
+}
+
+const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+function goToSlide(nextIdx, userTriggered = false) {
+  if (isWiping || nextIdx === current) return;
+  isWiping = true;
+  if (userTriggered) resetAuto();
+
+  const outEl = slideEls[current];
+  const inEl = slideEls[nextIdx];
+  const outPhoto = outEl.querySelector('.slide-photo');
+  const inPhoto = inEl.querySelector('.slide-photo');
+
+  inEl.classList.add('incoming');
+  connector.classList.remove('show');
+  caption.classList.remove('show');
+  layoutRail(nextIdx);
+
+  const dur = 1250;
+  const start = performance.now();
+
+  function frame(now) {
+    const raw = Math.min(1, (now - start) / dur);
+    const p = easeInOutCubic(raw);
+
+    // Moving right-to-left soft gradient mask
+    const solid = p * 135 - 35;
+    const mid = p * 135 - 17.5;
+    const edge = p * 135;
+    const mask = `linear-gradient(to left, #000 ${solid}%, rgba(0,0,0,.6) ${mid}%, transparent ${edge}%)`;
+    inEl.style.webkitMaskImage = mask;
+    inEl.style.maskImage = mask;
+
+    inPhoto.style.transform = `scale(${1.12 - 0.08 * p}) translateX(${(1 - p) * 2}%)`;
+    outPhoto.style.transform = `scale(${1.04 + 0.05 * p}) translateX(${-2 * p}%)`;
+
+    // Mist band rides the wipe edge
+    mistBand.style.opacity = (Math.sin(Math.PI * raw) * 0.95).toFixed(3);
+    mistBand.style.right = `calc(${edge}% - 17vw)`;
+
+    if (raw < 1) {
+      requestAnimationFrame(frame);
+    } else {
+      outEl.classList.remove('active');
+      outPhoto.style.transform = 'scale(1.04)';
+      inEl.classList.remove('incoming');
+      inEl.classList.add('active');
+      inEl.style.webkitMaskImage = 'none';
+      inEl.style.maskImage = 'none';
+      mistBand.style.opacity = '0';
+      current = nextIdx;
+      kenStart = performance.now();
+      isWiping = false;
+    }
+  }
+  requestAnimationFrame(frame);
+
+  setTimeout(() => {
+    updateCaption(nextIdx);
+    connector.classList.add('show');
+    caption.classList.add('show');
+  }, 650);
+}
+
+function resetAuto() {
+  clearInterval(autoTimer);
+  autoTimer = setInterval(() => goToSlide((current + 1) % SLIDES.length, false), 5200);
+}
+
+// Slow Ken Burns + pointer parallax on live slide
+window.addEventListener('pointermove', (e) => {
+  ptrX = (e.clientX / window.innerWidth - 0.5) * 2;
+  ptrY = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+function ambientLoop() {
+  if (!isWiping) {
+    const elapsed = Math.min(12, (performance.now() - kenStart) / 1000);
+    const scale = 1.04 + elapsed * 0.0035;
+    const p = slideEls[current].querySelector('.slide-photo');
+    p.style.transform = `scale(${scale.toFixed(4)}) translate(${(-ptrX * 0.6).toFixed(2)}%, ${(-ptrY * 0.5).toFixed(2)}%)`;
+  }
+  requestAnimationFrame(ambientLoop);
+}
+requestAnimationFrame(ambientLoop);
+
+// ── Scroll Choreography ──
+const nav = document.getElementById('nav');
+const cloudBank = document.getElementById('cloudBank');
+const cloudTop = document.getElementById('cloudTop');
+function onScroll() {
+  const sy = window.scrollY;
+  const vh = window.innerHeight;
+  nav.classList.toggle('solid', sy > vh * 0.3 || detail.classList.contains('open'));
+  slideStack.style.transform = `translateY(${sy * 0.42}px)`;
+  cloudBank.style.transform = `translateY(${-sy * 0.38}px) scale(${1 + 0.35 * (sy / vh)})`;
+  cloudTop.style.opacity = Math.min(1, sy / (0.45 * vh)).toFixed(3);
+  cloudTop.style.transform = `scaleY(-1) translateY(${sy * 0.2}px)`;
+  rail.style.transform = `translateY(${sy * 0.2}px)`;
+  rail.style.opacity = Math.max(0, 1 - sy / (0.5 * vh)).toFixed(3);
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+window.addEventListener('resize', () => layoutRail(current));
+
+// ── B2B Market-Entry Quick Inquiry Pickers (Replaces hotel Check-in/out) ──
+const PICKERS = {
+  hub: {
+    labelEl: 'hubLabel',
+    left: '2%',
+    options: ['HCMC & Hanoi', 'Ho Chi Minh City', 'Hanoi', 'India ↔ Vietnam', 'Singapore ↔ Vietnam', 'Taiwan ↔ Vietnam'],
+  },
+  service: {
+    labelEl: 'serviceLabel',
+    left: '28%',
+    options: ['Market Entry Scan', 'Partner Sourcing', 'Commercial Representative', '5-Target Exec Meetings', 'B-English Training'],
+  },
+  sector: {
+    labelEl: 'sectorLabel',
+    left: '50%',
+    options: ['SaaS | CPaaS', 'Aviation', 'BFSI', 'Government', 'Hospitals & Healthcare', 'Start-ups'],
+  },
+  timeline: {
+    labelEl: 'timelineLabel',
+    left: '70%',
+    options: ['1–3 months', '3–6 months', '6–12 months', 'Exploring now'],
+  },
+};
+
+const selected = {
+  hub: 'HCMC & Hanoi',
+  service: 'Partner Sourcing',
+  sector: 'SaaS | CPaaS',
+  timeline: '1–3 months',
+};
+
+const b2bPop = document.getElementById('b2bPop');
+const b2bOptList = document.getElementById('b2bOptList');
+let activePicker = null;
+
+function setActiveField(name) {
+  document.querySelectorAll('.s-field').forEach((f) => f.classList.toggle('active', f.dataset.field === name));
+}
+
+function openPicker(key) {
+  if (activePicker === key && b2bPop.classList.contains('open')) {
+    b2bPop.classList.remove('open');
+    activePicker = null;
+    return;
+  }
+  activePicker = key;
+  setActiveField(key);
+  const cfg = PICKERS[key];
+  b2bPop.style.left = window.innerWidth <= 640 ? '0px' : cfg.left;
+  b2bPop.style.right = window.innerWidth <= 640 ? '0px' : 'auto';
+  b2bOptList.innerHTML = '';
+  cfg.options.forEach((opt) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn' + (selected[key] === opt ? ' sel' : '');
+    btn.textContent = opt;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selected[key] = opt;
+      document.getElementById(cfg.labelEl).textContent = opt;
+      b2bPop.classList.remove('open');
+      activePicker = null;
+    });
+    b2bOptList.appendChild(btn);
+  });
+  b2bPop.classList.add('open');
+}
+
+document.getElementById('fHub').addEventListener('click', (e) => { e.stopPropagation(); openPicker('hub'); });
+document.getElementById('fService').addEventListener('click', (e) => { e.stopPropagation(); openPicker('service'); });
+document.getElementById('fSector').addEventListener('click', (e) => { e.stopPropagation(); openPicker('sector'); });
+document.getElementById('fTimeline').addEventListener('click', (e) => { e.stopPropagation(); openPicker('timeline'); });
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#searchWrap')) {
+    b2bPop.classList.remove('open');
+    activePicker = null;
+  }
+});
+document.getElementById('sendBtn').addEventListener('click', () => {
+  document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+});
+
+// Populate standalone Photo Gallery with ALL real B3matching Asia photos
+const GALLERY_ITEMS = [
+  { src: '/images/01-b3matching-team-at-the-world-mobile-broa.jpg', cap: 'World Mobile Broadband, Cloud & AI Summit 2026 — Hanoi', pos: '50% 78%' },
+  { src: '/images/02-meeting-at-psd.jpg', cap: 'Partner Meeting at PSD — HCMC', pos: '50% 30%' },
+  { src: '/images/03-mobifone-visit.jpg', cap: 'MobiFone Site Visit — HCMC', pos: '50% 30%' },
+  { src: '/images/04-wise-hcmc-2025.jpg', cap: 'WISE HCMC+ 2025 Exhibition', pos: '50% 30%' },
+  { src: '/images/05-business-trip-to-india.jpg', cap: 'Business Trip to India', pos: '50% 72%' },
+  { src: '/images/19-group-photo-at-the-international-cyberse.jpg', cap: 'International Cybersecurity Event — India', pos: '50% 30%' },
+  { src: '/images/06-esg-and-community-activity.jpg', cap: 'ESG & Community Activity — HCMC', pos: '50% 30%' },
+  { src: '/images/07-business-networking-event.jpg', cap: 'Business Networking Exchange', pos: '50% 30%' },
+  { src: '/images/16-delegates-and-guests-at-the-gala-dinner.jpg', cap: 'Delegates & Guests at Gala Dinner', pos: '50% 30%' },
+  { src: '/images/17-mc-lucy-hosting-the-awards-ceremony.jpg', cap: 'Awards Ceremony Hosting — Lucy Vo', pos: '50% 25%' },
+  { src: '/images/21-b-english-tesol-graduation-ceremony.jpg', cap: 'B-English TESOL Graduation Ceremony', pos: '50% 30%' },
+  { src: '/images/22-b-english-tesol-graduates-with-teaching-.jpg', cap: 'B-English TESOL Graduates', pos: '50% 30%' },
+];
+const galGrid = document.getElementById('galGrid');
+if (galGrid) {
+  galGrid.innerHTML = GALLERY_ITEMS.map((g) => `
+    <div class="gal-item">
+      <img src="${g.src}" alt="${g.cap}" loading="lazy" style="object-position:${g.pos}" />
+      <div class="gal-cap">${g.cap}</div>
+    </div>
+  `).join('');
+}
+
+// ── Cards + Shared-Element Flight ──
+const liked = new Set();
+function makeCard(c, idx, targetGrid) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.style.transitionDelay = `${(idx % 4) * 90}ms`;
+  el.innerHTML = `
+    <img src="${c.img}" alt="${c.name}" loading="lazy" style="object-position:${c.id === 6 ? '50% 78%' : '50% 25%'}" />
+    <div class="card-grad"></div>
+    <div class="card-price">${c.price} <span>${c.unit}</span></div>
+    <button class="heart-btn" aria-label="Save ${c.name}">${HEART_SVG(liked.has(c.id))}</button>
+    <div class="card-info">
+      <h3>${c.name}</h3>
+      <div class="card-loc">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+        ${c.area}
+      </div>
+      <div class="card-stars">${STAR_SVG().repeat(5)}<span>${c.rating}</span></div>
+    </div>
+  `;
+  const hb = el.querySelector('.heart-btn');
+  hb.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (liked.has(c.id)) liked.delete(c.id); else liked.add(c.id);
+    hb.innerHTML = HEART_SVG(liked.has(c.id));
+    hb.classList.remove('pop'); void hb.offsetWidth; hb.classList.add('pop');
+  });
+  el.addEventListener('click', () => openDetail(c, el.querySelector('img')));
+  targetGrid.appendChild(el);
+  return el;
+}
+
+const cardsGrid = document.getElementById('cardsGrid');
+const cardEls = CARDS.map((c, i) => makeCard(c, i, cardsGrid));
+
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } });
+}, { threshold: 0.1 });
+cardEls.forEach(el => io.observe(el));
+
+// Detail Page
+const detail = document.getElementById('detail');
+const flyImg = document.getElementById('flyImg');
+const detMainWrap = document.getElementById('detMainWrap');
+const detMainImg = document.getElementById('detMainImg');
+const bookBtn = document.getElementById('bookBtn');
+let activeCard = null;
+let detGuests = 2;
+
+function openDetail(card, sourceImg) {
+  activeCard = card;
+  const fromRect = sourceImg.getBoundingClientRect();
+
+  document.getElementById('crumbCur').textContent = `${card.name}, ${card.area}`;
+  document.getElementById('detTitle').textContent = card.name;
+  document.getElementById('detAboutH').textContent = `About ${card.name}`;
+  document.getElementById('detAboutP').textContent = card.desc;
+  document.getElementById('detPrice').innerHTML = `${card.price} <span>${card.unit}</span>`;
+  document.getElementById('detHub').textContent = selected.hub;
+  document.getElementById('detSector').textContent = selected.sector;
+  document.getElementById('detTimeline').textContent = selected.timeline;
+  document.getElementById('detStars').innerHTML = STAR_SVG('#ff4d5e').repeat(5);
+  document.getElementById('detHeart').innerHTML = HEART_SVG(liked.has(card.id));
+  bookBtn.textContent = 'Request Proposal';
+  bookBtn.classList.remove('booked');
+  detMainImg.src = card.img;
+  detMainImg.style.objectPosition = card.id === 6 ? '50% 78%' : '50% 25%';
+  detMainWrap.classList.add('hide-img');
+
+  const dt = document.getElementById('detThumbs');
+  dt.innerHTML = PREVIEW_THUMBS.map((src, i) => `
+    <div class="det-thumb">
+      <img src="${src}" alt="Preview ${i + 1}" />
+      ${i === 2 ? '<div class="more">+9</div>' : ''}
+    </div>
+  `).join('');
+
+  const sim = document.getElementById('similarGrid');
+  sim.innerHTML = '';
+  CARDS.filter(c => c.id !== card.id).slice(0, 4).forEach((c, i) => {
+    const sc = makeCard(c, i, sim);
+    sc.classList.add('in-view');
+  });
+
+  detail.scrollTop = 0;
+  detail.classList.add('open');
+  detail.setAttribute('aria-hidden', 'false');
+  nav.classList.add('solid');
+  document.body.style.overflow = 'hidden';
+
+  requestAnimationFrame(() => {
+    const toRect = detMainWrap.getBoundingClientRect();
+    flyImg.src = card.img;
+    flyImg.style.display = 'block';
+    flyImg.style.left = fromRect.left + 'px';
+    flyImg.style.top = fromRect.top + 'px';
+    flyImg.style.width = fromRect.width + 'px';
+    flyImg.style.height = fromRect.height + 'px';
+    flyImg.style.borderRadius = '12px';
+    const start = performance.now();
+    const dur = 900;
+    function step(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const p = easeInOutCubic(t);
+      flyImg.style.left = (fromRect.left + (toRect.left - fromRect.left) * p) + 'px';
+      flyImg.style.top = (fromRect.top + (toRect.top - fromRect.top) * p) + 'px';
+      flyImg.style.width = (fromRect.width + (toRect.width - fromRect.width) * p) + 'px';
+      flyImg.style.height = (fromRect.height + (toRect.height - fromRect.height) * p) + 'px';
+      flyImg.style.borderRadius = (12 - 2 * p) + 'px';
+      if (t < 1) requestAnimationFrame(step);
+      else {
+        detMainWrap.classList.remove('hide-img');
+        flyImg.style.display = 'none';
+      }
+    }
+    requestAnimationFrame(step);
+    setTimeout(() => detail.classList.add('show-content'), 220);
+  });
+}
+
+function closeDetail(e) {
+  if (e) e.preventDefault();
+  detail.classList.remove('show-content', 'open');
+  detail.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  onScroll();
+}
+document.getElementById('crumbHome').addEventListener('click', closeDetail);
+document.getElementById('logoHome').addEventListener('click', (e) => {
+  if (detail.classList.contains('open')) closeDetail(e);
+});
+bookBtn.addEventListener('click', async () => {
+  bookBtn.textContent = 'Proposal Requested ✓';
+  bookBtn.classList.add('booked');
+  try {
+    await fetch('/api/deck-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Website GTM Inquiry',
+        company: `${selected.sector} · ${selected.hub}`,
+        email: 'inquiry@b3matching.asia',
+        interest: activeCard ? activeCard.name : selected.service,
+        message: `Hub: ${selected.hub} | Service: ${selected.service} | Sector: ${selected.sector} | Timeline: ${selected.timeline}`,
+      }),
+    });
+  } catch { /* ignore if opened directly as file:// */ }
+});
+
+// ── Boot Intro ──
+layoutRail(0);
+updateCaption(0);
+setTimeout(() => document.getElementById('hero').classList.add('intro-ready'), 250);
+setTimeout(() => { connector.classList.add('show'); caption.classList.add('show'); }, 900);
+resetAuto();
+</script>
+</body>
+</html>
